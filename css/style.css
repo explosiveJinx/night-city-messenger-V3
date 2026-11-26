@@ -12,7 +12,11 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+/* scrollable areas keep their swipes to themselves: no pull-to-refresh, no scroll chaining to the page */
+.msgs,.clist,.scroll,.chips,.modal>.in{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.msgs,.clist,.scroll{touch-action:pan-y}
+.scroll{touch-action:pan-x pan-y}
 body{margin:0;background:var(--void);color:var(--txt);font:500 16px/1.4 var(--f-ui);letter-spacing:.02em;overflow:hidden;overscroll-behavior:none;
   position:fixed;inset:0;width:100%;
   background-image:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,59,87,.14),transparent 70%),radial-gradient(ellipse 60% 40% at 100% 100%,rgba(0,232,255,.07),transparent 70%)}
